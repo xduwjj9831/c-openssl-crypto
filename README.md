@@ -8,6 +8,19 @@
 
 > Built with OpenSSL 3.x EVP API — no hand-written crypto algorithms.
 
+
+This project is the **C counterpart** to [**python-cryption**](https://github.com/xduwjj9831/python-cryption) — the same cryptographic operations implemented in C vs Python for side-by-side study.
+
+| Compare | C (this repo) | [Python](https://github.com/xduwjj9831/python-cryption) |
+|---------|---------------|--------------------------------------------------------|
+| Repo | c-openssl-crypto | python-cryption |
+| Crypto Lib | OpenSSL EVP API | cryptography + pycryptodome |
+| Build | CMake + gcc | pip install |
+| Memory | Manual (Buffer struct) | Automatic (bytes/bytearray) |
+| Error | Return int code | Return tuple / raise exception |
+
+
+
 ---
 
 ## Features
