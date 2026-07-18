@@ -1,0 +1,34 @@
+﻿# Build output
+build/
+*.o
+*.obj
+
+# Executables (keep in build/)
+crypto_app.exe
+crypto_test.exe
+
+# Secrets — DO NOT COMMIT
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Test scratch files
+t.txt
+t2.txt
+test.txt
+
+# Python cache (just in case)
+__pycache__/
+*.pyc
