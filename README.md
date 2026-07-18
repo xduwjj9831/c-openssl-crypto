@@ -1,15 +1,14 @@
-# Crypto-OpenSSL — Modern Cryptography Toolkit in C
+﻿# Crypto-OpenSSL - Modern Cryptography Toolkit in C
 
 [![C11](https://img.shields.io/badge/standard-C11-blue.svg)]()
 [![OpenSSL 3.x](https://img.shields.io/badge/OpenSSL-3.x-brightgreen.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)]()
 
-**Crypto-OpenSSL** is a modern cryptography toolkit written in C, built entirely on the **OpenSSL EVP API**. It serves as the C counterpart to the companion Python project pythoncry, allowing side-by-side comparison of the same cryptographic operations implemented in C vs Python.
+**Crypto-OpenSSL** is a modern cryptography toolkit written in C, built entirely on the **OpenSSL EVP API**.
 
-> Built with OpenSSL 3.x EVP API — no hand-written crypto algorithms.
+> Built with OpenSSL 3.x EVP API - no hand-written crypto algorithms.
 
-
-This project is the **C counterpart** to [**python-cryption**](https://github.com/xduwjj9831/python-cryption) — the same cryptographic operations implemented in C vs Python for side-by-side study.
+This project is the **C counterpart** to [**python-cryption**](https://github.com/xduwjj9831/python-cryption) - the same cryptographic operations implemented in C vs Python for side-by-side study.
 
 | Compare | C (this repo) | [Python](https://github.com/xduwjj9831/python-cryption) |
 |---------|---------------|--------------------------------------------------------|
@@ -18,8 +17,6 @@ This project is the **C counterpart** to [**python-cryption**](https://github.co
 | Build | CMake + gcc | pip install |
 | Memory | Manual (Buffer struct) | Automatic (bytes/bytearray) |
 | Error | Return int code | Return tuple / raise exception |
-
-
 
 ---
 
@@ -44,74 +41,74 @@ This project is the **C counterpart** to [**python-cryption**](https://github.co
 - **CMake** (optional, for cross-platform builds)
 
 ### Using build.bat (Windows, MSYS2 + MinGW)
-`ash
+```bash
 cd openssl
 build.bat
-`
+```
 
 ### Using CMake (cross-platform)
-`ash
+```bash
 cd openssl
 mkdir build_cmake && cd build_cmake
 cmake .. -DCMAKE_BUILD_TYPE=Release
 cmake --build .
-`
+```
 
 ### Linux (direct gcc)
-`ash
+```bash
 cd openssl
-gcc -std=c11 -Wall -Wextra -I src src/*.c src/**/*.c -IC:/msys64/mingw64/bin/../include -LC:/msys64/mingw64/bin/../lib -lssl -lcrypto -o build/crypto_app
-`
+gcc -std=c11 -Wall -Wextra -I src src/*.c src/**/*.c $(pkg-config --cflags --libs openssl) -o build/crypto_app
+```
 
 ---
 
 ## Run
 
-`ash
+```bash
 # Interactive CLI
-build\crypto_app.exe
+build/crypto_app.exe
 
 # Unit tests
-build\crypto_test.exe
-`
+build/crypto_test.exe
+```
 
 ---
 
 ## Project Structure
 
-`
+```
 openssl/
-├── CMakeLists.txt          # CMake build config
-├── build.bat               # Windows batch build (MSYS2)
-├── .gitignore
-├── README.md
-├── src/
-│   ├── main.c              # Entry point
-│   ├── common.c / .h       # Types, error codes, Buffer, memory management
-│   ├── cli/
-│   │   ├── cli.c           # Interactive CLI (11 menu options)
-│   │   └── cli.h
-│   ├── crypto/
-│   │   ├── cipher.c / .h   # Symmetric encryption (EVP_CIPHER)
-│   │   ├── hash.c / .h     # Hashing (EVP_MD, one-shot + incremental)
-│   │   ├── rsa.c / .h      # RSA keygen, OAEP encrypt/decrypt, PEM (EVP_PKEY)
-│   │   └── kdf.c / .h      # PBKDF2, HKDF (RFC 5869)
-│   ├── envelope/
-│   │   ├── envelope.c / .h # Binary file envelope with structured header
-│   └── util/
-│       ├── hex.c / .h      # Hex encode/decode
-│       ├── base64.c / .h   # Base64 encode/decode
-│       └── file_io.c / .h  # File read/write/exists
-└── src/test/
-    └── test_all.c          # Unit tests (all modules)
-`
+|-- CMakeLists.txt            # CMake build config
+|-- build.bat                 # Windows batch build (MSYS2)
+|-- .gitignore
+|-- README.md
+|-- src/
+|   |-- main.c                # Entry point
+|   |-- common.c / .h         # Types, error codes, Buffer, memory management
+|   |-- cli/
+|   |   |-- cli.c             # Interactive CLI (11 menu options)
+|   |   `-- cli.h
+|   |-- crypto/
+|   |   |-- cipher.c / .h     # Symmetric encryption (EVP_CIPHER)
+|   |   |-- hash.c / .h       # Hashing (EVP_MD, one-shot + incremental)
+|   |   |-- rsa.c / .h        # RSA keygen, OAEP encrypt/decrypt, PEM (EVP_PKEY)
+|   |   `-- kdf.c / .h        # PBKDF2, HKDF (RFC 5869)
+|   |-- envelope/
+|   |   |-- envelope.c / .h   # Binary file envelope with structured header
+|   `-- util/
+|       |-- hex.c / .h        # Hex encode/decode
+|       |-- base64.c / .h     # Base64 encode/decode
+|       `-- file_io.c / .h    # File read/write/exists
+`-- src/test/
+    `-- test_all.c            # Unit tests (all modules)
+```
 
 ---
 
 ## API Examples
 
 ### Symmetric Encryption (AES-GCM)
-`c
+```c
 #include "crypto/cipher.h"
 
 CipherAlgo algo = CIPHER_AES_256_GCM;
@@ -134,10 +131,10 @@ cipher_decrypt(algo, &key, &iv, &cipher, &decrypted);
 
 buffer_free(&key); buffer_free(&iv);
 buffer_free(&cipher); buffer_free(&decrypted);
-`
+```
 
 ### RSA Key Generation & OAEP Encryption
-`c
+```c
 #include "crypto/rsa.h"
 
 RSAKeyPair *kp = NULL;
@@ -161,10 +158,10 @@ rsa_get_private_pem(kp, &priv);
 rsa_keypair_free(kp);
 buffer_free(&cipher); buffer_free(&dec);
 buffer_free(&pub); buffer_free(&priv);
-`
+```
 
 ### PBKDF2 Key Derivation
-`c
+```c
 #include "crypto/kdf.h"
 
 Buffer pw = BUF_INIT, salt = BUF_INIT, key = BUF_INIT;
@@ -173,18 +170,18 @@ salt.data = (uint8_t *)"1234567890abcdef"; salt.len = 16;
 
 kdf_pbkdf2(&pw, &salt, 100000, 32, &key);
 buffer_free(&key);
-`
+```
 
 ---
 
 ## Design Principles
 
-1. **Single Responsibility** — Each file does one thing
-2. **Uniform Error Codes** — All functions return ErrorCode enum
-3. **Memory Safety** — Buffer struct manages all memory with automatic cleanup
-4. **Pure OpenSSL EVP API** — No hand-written crypto algorithms
-5. **Testable** — Core functions have no global state, easy to unit test
-6. **No leaking** — Buffer API ensures zero-clear on free for sensitive data
+1. **Single Responsibility** - Each file does one thing
+2. **Uniform Error Codes** - All functions return ErrorCode enum
+3. **Memory Safety** - Buffer struct manages all memory with automatic cleanup
+4. **Pure OpenSSL EVP API** - No hand-written crypto algorithms
+5. **Testable** - Core functions have no global state, easy to unit test
+6. **No leaking** - Buffer API ensures zero-clear on free for sensitive data
 
 ## Comparison with Python Counterpart
 
